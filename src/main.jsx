@@ -57,6 +57,42 @@ function SonarBackground(){
  return <div className="sonar-bg" aria-hidden="true"><canvas ref={canvasRef}/></div>;
 }
 
+function PublicFeedback(){
+ const [message,setMessage]=useState('');
+ const [sending,setSending]=useState(false);
+ const [status,setStatus]=useState('');
+ const submit=async(event)=>{
+  event.preventDefault();
+  const clean=message.trim();
+  if(!clean||Array.from(clean).length>2000||sending)return;
+  setSending(true);setStatus('');
+  try{
+   const response=await fetch('https://api.adsplusprof.me/v1/feedback',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({message:clean}),
+    credentials:'omit'
+   });
+   let data={};try{data=await response.json()}catch{}
+   if(!response.ok)throw new Error(data.error||'Feedback could not be sent. Please try again.');
+   setMessage('');
+   setStatus('Sent. Thank you for your feedback.');
+  }catch(error){setStatus(error.message||'Feedback could not be sent. Please try again.');}
+  finally{setSending(false);}
+ };
+ return <section className="public-feedback" id="feedback">
+  <div className="wrap public-feedback-inner">
+   <div><div className="eyebrow">WE READ YOUR MESSAGES</div><h2>Tell us what you think.</h2><p>Have an idea or something we should improve? Send us a message.</p></div>
+   <form className="public-feedback-form" onSubmit={submit}>
+    <label htmlFor="adsplus-public-feedback">Your message</label>
+    <textarea id="adsplus-public-feedback" value={message} onChange={event=>setMessage(event.target.value)} maxLength={2000} placeholder="Write your feedback…" required/>
+    <button className="button primary" type="submit" disabled={!message.trim()||sending}>{sending?'Sending…':'Send'}</button>
+    {status&&<p className="public-feedback-status" role="status">{status}</p>}
+   </form>
+  </div>
+ </section>;
+}
+
 function App(){
  const [demo,setDemo]=useState('01'),[faq,setFaq]=useState(0),[admin,setAdmin]=useState(false),[mobile,setMobile]=useState(false),[muted,setMuted]=useState(true);
  const demoData=[{id:'01',title:'A sponsored link',tag:'AFTER THE ANSWER',desc:'A quiet, clearly labelled recommendation appears after the assistant response.',type:'link',brand:'NORTHSTAR',copy:'A little more room to think.',sub:'Explore tools picked for your workflow.'},{id:'02',title:'A video card',tag:'IN THE FLOW',desc:'A compact video placement sits beside the response without taking over the screen.',type:'video',brand:'STUDIO / 04',copy:'Ideas worth a closer look.',sub:'A 15-second sponsored preview.'},{id:'03',title:'A response companion',tag:'DURING + AFTER',desc:'A small sponsored card appears during a wait, followed by a relevant link after the response.',type:'chat',brand:'YOUR NEXT IDEA',copy:'Thinking in progress…',sub:'Sponsored · Learn more'}];
@@ -74,6 +110,7 @@ function App(){
    <section className="earnings-section" id="earnings"><div className="wrap earnings-layout"><Reveal><div className="eyebrow">03 — TRANSPARENT BY DEFAULT</div><h2>Know what you earn.<br/><span className="soft-text">Know where it comes from.</span></h2><p className="earn-intro">No mysterious points. No hidden arithmetic. See each part of the example separately, with terms that explain when it applies.</p><a className="text-link" href="#faq">How rewards work <ArrowRight size={15}/></a></Reveal><Reveal className="earnings-panel"><div className="panel-head"><div><span className="mini-label">USER REVENUE SHARE</span><h3>One clear share.</h3></div><span className="demo-badge">65%</span></div><div className="earn-line"><div className="earn-line-title"><span className="earn-icon"><Wallet size={16}/></span><div><b>User share</b><small>Of verified eligible ad revenue</small></div></div><strong>65%</strong></div><div className="earn-total-note"><LockKeyhole size={15}/><p>Rewards depend on verification and published eligibility and payout rules. This is a revenue share, not a guaranteed earning.</p></div></Reveal></div></section>   <section className="section privacy-section" id="privacy"><div className="wrap privacy-grid"><Reveal><div className="eyebrow">04 — YOUR TRUST MATTERS</div><h2>Useful by design.<br/><span className="soft-text">Respectful by default.</span></h2><p className="privacy-lead">A premium experience should never make privacy feel like a trade-off.</p></Reveal><div className="privacy-list"><Reveal><div className="privacy-item"><span><EyeOff size={18}/></span><div><h3>Clear, visible sponsorship</h3><p>Sponsored content is labelled so people can tell what is an ad and what is an answer.</p></div></div></Reveal><Reveal><div className="privacy-item"><span><LockKeyhole size={18}/></span><div><h3>Permissions with a purpose</h3><p>Ask only for permissions the extension genuinely needs, explain them before installation, and provide controls.</p></div></div></Reveal><Reveal><div className="privacy-item"><span><ShieldCheck size={18}/></span><div><h3>Transparent data practices</h3><p>Publish an accurate privacy policy, retention period, contact details, and a way to opt out before launch.</p></div></div></Reveal></div></div></section>
    
    <section className="section wrap faq-section" id="faq"><Reveal><div className="section-head"><div><div className="eyebrow">05 — GOOD QUESTIONS</div><h2>Before you get started.</h2></div><p>Clear answers now make for better trust later.</p></div></Reveal><div className="faq-list">{faqs.map(([q,a],i)=><Reveal key={q}><div className={`faq-item ${faq===i?'expanded':''}`}><button onClick={()=>setFaq(faq===i?-1:i)} aria-expanded={faq===i}><span className="faq-question"><span className="faq-number">Q{i + 1}</span><span>{q}</span></span><ChevronDown size={18}/></button>{faq===i&&<p>{a}</p>}</div></Reveal>)}</div></section>
+   <PublicFeedback />
   </main>
   <footer className="footer"><div className="wrap"><div className="footer-main"><div><a className="wordmark" href="#top"><img className="brand-logo" src="/logo.png" alt="Ads+" /></a><p>A more thoughtful way to bring rewards into AI.</p></div><div className="footer-links"><a href="#how" onClick={e=>{e.preventDefault();document.querySelector('#demo').scrollIntoView({behavior:'smooth'})}}>How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><button onClick={()=>setAdmin(true)}>Admin demo</button></div></div><div className="footer-bottom"><span>© 2026 Ads+. All rights reserved.</span><span>Prototype concept · Not affiliated with Apple or any AI provider.</span><div><a href="#privacy">Privacy</a><a href="#faq">Terms & FAQ</a></div></div></div></footer>
   {admin&&<div className="modal-backdrop" onClick={()=>setAdmin(false)}><div className="admin-modal" onClick={e=>e.stopPropagation()}><div className="admin-top"><div><span className="mini-label">ADS+</span><h2>Creator dashboard</h2></div><button className="close-modal" onClick={()=>setAdmin(false)} aria-label="Close"><X/></button></div><div className="admin-warning"><ShieldCheck size={17}/><span>Demo mode — sample data only. No money can be withdrawn.</span></div><div className="wallet-card"><span>AVAILABLE BALANCE</span><strong>₹1,240.00</strong><small>Sample balance · Not real earnings</small><button onClick={()=>alert('Withdrawals are disabled in this demo. Connect a secure payout backend before enabling.')}><Wallet size={15}/> Request withdrawal</button></div><div className="admin-stats"><div><span>Estimated earnings</span><b>₹1,580.00</b></div><div><span>Pending</span><b>₹340.00</b></div></div><div className="transactions"><h3>Recent activity</h3><div><span className="transaction-icon"><Check size={15}/></span><span><b>Sponsored placement</b><small>Today · Sample transaction</small></span><strong>+₹120.00</strong></div><div><span className="transaction-icon"><Clock3 size={15}/></span><span><b>Reward pending review</b><small>Yesterday · Sample transaction</small></span><strong>+₹85.00</strong></div><div><span className="transaction-icon"><CreditCard size={15}/></span><span><b>Withdrawal history</b><small>No real payout records connected</small></span><strong>—</strong></div></div><p className="admin-footnote">A production dashboard needs sign-in, server-side permissions, an auditable ledger, fraud checks, and a verified payout provider.</p></div></div>}
