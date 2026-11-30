@@ -1224,3 +1224,8 @@ body { overflow-x: clip; }
 .public-feedback-form .button:disabled{opacity:.55;cursor:not-allowed}
 .public-feedback-status{margin:1px 0 0;color:#a9edcf;font-size:11px}
 @media(max-width:700px){.public-feedback{padding:74px 0}.public-feedback-inner{grid-template-columns:minmax(0,1fr);gap:22px}.public-feedback-form .button{width:100%}}
+
+
+/* Make the verified 65% user share prominent in the comparison row */
+.own-rate .own-total{display:block;font-size:clamp(25px,3vw,30px);line-height:1.05;letter-spacing:-1px;color:#c8f5d9}
+.own-rate .own-share-label{display:block;margin-top:4px;font-size:10px;line-height:1.35;white-space:normal}
