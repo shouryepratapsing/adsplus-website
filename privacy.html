@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ads+ privacy policy for the browser extension, user dashboard and advertiser workspace."><title>Ads+ Privacy Policy</title><style>
+:root{color-scheme:light;--ink:#20282d;--muted:#66777d;--accent:#577b86;--surface:#fff;--line:#dfe7e9;--bg:#eef2f3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:18px 5%;border-bottom:1px solid var(--line);background:#fff}header a{color:var(--ink);text-decoration:none;font-weight:850;font-size:20px}header a span{color:var(--accent)}
+main{width:min(860px,90%);margin:48px auto 70px;padding:clamp(22px,5vw,48px);border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 18px 48px #233b4210}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:850;letter-spacing:1.5px}h1{margin:8px 0 6px;font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-1.5px}h2{margin:32px 0 8px;font-size:19px;letter-spacing:-.3px}p,li{color:var(--muted)}ul{padding-left:22px}li{margin:6px 0}.updated{font-size:12px;color:#8a969a;margin-bottom:28px}.notice{margin:20px 0;padding:14px 16px;border-left:3px solid var(--accent);background:#f3f7f7;color:#566b72;font-size:13px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.actions a{display:inline-flex;padding:10px 14px;border:1px solid var(--line);border-radius:8px;color:var(--accent);font-size:13px;font-weight:750;text-decoration:none}.actions a.primary{background:#243b44;border-color:#243b44;color:white}footer{padding:20px;text-align:center;color:#89969a;font-size:12px}footer a{color:var(--accent);text-decoration:none;font-weight:750}
+@media(max-width:520px){main{margin:20px auto 40px;padding:22px}h1{font-size:32px}}
+</style></head>
+<body><header><a href="/">Ads<span>+</span></a></header><main>
+<div class="eyebrow">ADS+ · PRIVACY</div><h1>Privacy Policy</h1><div class="updated">Effective date: 2 December 2026</div>
+<p>This policy describes how Ads+ handles information when you use the Ads+ browser extension, user dashboard, advertiser workspace and related websites. Ads+ is an early-access service. Some features are not yet enabled for production use.</p>
+<div class="notice"><strong>Conversation privacy:</strong> The reviewed extension code detects the appearance of a new user-message area so it can place a clearly labelled sponsored link. On some supported AI pages it reads visible message text locally to detect page changes. That conversation text is not included in the Ads+ API requests made by the reviewed extension code.</div>
+<h2>1. Information Ads+ processes</h2>
+<ul>
+<li><strong>Extension and device data:</strong> a generated device identifier, an installation secret, extension settings, the AI-site identifier (ChatGPT, Claude or Gemini), ad-serving identifiers and technical request information.</li>
+<li><strong>Ad delivery and measurement:</strong> ad serve identifiers, campaign/ad identifiers, click events and verified-impression information such as the time a sponsored placement remained visible. A verified impression requires at least five seconds of visibility.</li>
+<li><strong>Account information:</strong> when you sign in with Google, Firebase Authentication verifies your account. Ads+ may process your Firebase user identifier, email address, display name and account settings to link your extension and display your account.</li>
+<li><strong>Rewards and payout information:</strong> verified reward records, wallet transactions, payout request amount, payout status and the UPI ID you submit for a payout request. Ads+ does not ask for your UPI PIN, bank password or card PIN.</li>
+<li><strong>Advertiser information:</strong> advertiser name and contact email, campaign settings, budget/rate/schedule, sponsored-link title and description, and destination URL.</li>
+<li><strong>Feedback:</strong> the message you choose to submit through the feedback form. The public feedback form does not require you to sign in.</li>
+<li><strong>Administration and security:</strong> administrator actions, access-control events and technical logs needed to operate, protect and troubleshoot the service.</li>
+</ul>
+<h2>2. How the extension works</h2>
+<p>The extension runs on the supported AI website tabs where it is installed. It observes page changes to identify the newly submitted user-message area and inserts a sponsored link when the server says an eligible campaign is available. The reviewed code sends platform/device and ad-delivery information to Ads+; it does not send the text of your prompts or AI responses in those requests. The extension does not control how the AI provider itself processes your conversations.</p>
+<p>You can switch the extension off in its popup or uninstall it through your browser's extension settings. When it is off, it removes its active sponsored placement and stops requesting new ads.</p>
+<h2>3. Why we use information</h2>
+<ul>
+<li>Authenticate accounts and securely link an extension installation to the right Ads+ account.</li>
+<li>Deliver eligible sponsored links and record clicks and verified impressions.</li>
+<li>Calculate the user/platform revenue split, maintain wallet records and review payout requests.</li>
+<li>Operate advertiser campaigns and provide campaign status and delivery reporting.</li>
+<li>Respond to feedback, maintain security, prevent abuse and comply with applicable legal/accounting requirements.</li>
+</ul>
+<h2>4. Service providers and sharing</h2>
+<p>Ads+ uses Firebase Authentication for Google sign-in, Render for application hosting and Neon for database services. Information may be processed by these providers to operate the service. Ads+ may also disclose information where required by law, to protect the service or its users, or as part of a business transfer. Advertiser campaign information is used to operate that campaign; payout details are used to review and process your payout request.</p>
+<h2>5. Retention</h2>
+<p>Account, device, campaign, impression, reward, wallet and payout records may be retained for service operation, security, dispute handling and accounting. Feedback messages marked as completed are automatically deleted seven days after completion. Feedback messages not marked as completed do not follow that seven-day completion timer and may remain until reviewed or otherwise deleted. Exact retention periods for other records may vary with legal and operational requirements.</p>
+<h2>6. Your choices and requests</h2>
+<p>You can disable or remove the extension, sign out of the user dashboard, and choose whether to submit feedback. You may submit a privacy or account-data request through the Ads+ feedback form. Requests may require identity verification and may be limited by security, fraud-prevention, legal or accounting obligations. The current early-access dashboard does not provide a self-service account deletion control.</p>
+<h2>7. Security</h2>
+<p>Ads+ uses HTTPS, authenticated account endpoints, server-side authorization and database controls intended to protect information. No online service can guarantee absolute security. Keep your Google account secure and never share your password, UPI PIN or installation secret.</p>
+<h2>8. Children and third-party services</h2>
+<p>Ads+ is not designed for children. The supported AI websites and Google sign-in are third-party services with their own privacy terms. Ads+ is not owned by, sponsored by or affiliated with OpenAI, Anthropic or Google.</p>
+<h2>9. Changes and contact</h2>
+<p>This policy may be updated as Ads+ moves beyond early access. The latest version will be published on this page. To contact the team, use the feedback form on the <a href="/">Ads+ website</a>.</p>
+<div class="actions"><a class="primary" href="/">Back to Ads+</a><a href="/terms.html">Terms of Service</a></div>
+</main><footer>Ads+ · Early access · <a href="/">Website</a></footer></body></html>
