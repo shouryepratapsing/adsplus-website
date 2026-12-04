@@ -113,6 +113,7 @@ function App(){
      <p>When the user rewards programme is enabled, the intended allocation is 65% of verified eligible ad revenue to the user and 35% to the platform. Rewards are subject to verification, account eligibility and a 30-day hold. Earnings are not guaranteed. Public ad delivery and payouts are not open yet.</p>
      <h3>Built for ChatGPT, Claude and Gemini</h3>
      <p>These are Ads+ target platforms. Compatibility and availability depend on the released extension version, supported browser and platform changes. Public store distribution and production ad delivery are not enabled yet.</p>
+     <p className="guide-link">Read the <a href="/earn-while-ai-thinks/">complete guide to earning rewards while AI thinks</a>.</p>
      <h3>For advertisers</h3>
      <p>Businesses can use <a href="https://advertiser.adsplusprof.me">Ads+ Advertiser Studio</a> to access advertiser tools when eligible access is available. Campaigns and sponsored links require review and approval before delivery.</p>
     </Reveal>
