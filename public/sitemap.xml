@@ -7,10 +7,28 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://adsplusprof.me/ai-advertising/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adsplusprof.me/ai-browser-extension/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://adsplusprof.me/earn-while-ai-thinks/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adsplusprof.me/advertise-on-ai-platforms/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://adsplusprof.me/privacy.html</loc>
