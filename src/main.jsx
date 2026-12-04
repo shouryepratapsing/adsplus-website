@@ -9,7 +9,7 @@ const faqs = [
   ['Does it read or save my AI conversations?', 'Ads+ is designed not to read, store or inspect the text of your AI prompts or AI responses. The extension may detect supported website surfaces and sponsored-placement visibility for eligibility and impression verification. Read the Privacy Policy for details.'],
   ['How are rewards calculated?', 'Where the reward programme is enabled, users are allocated 65% of verified eligible ad revenue, subject to integer-paise rounding, account eligibility and published verification and hold rules. Earnings are not guaranteed.'],
   ['Can I withdraw money now?', 'Public payout operations are not open yet. A reward must be verified, linked to an eligible account and pass the 30-day hold and applicable payout checks before it can become available.'],
-  ['Is the browser extension available?', 'The extension source is available on GitHub for review. Public store distribution and production ad delivery are not enabled yet. Check the Extension updates link for project progress.'],
+  ['Is the browser extension available?', 'Ads+ v5.0.0 has a public Firefox add-on listing on Mozilla Add-ons. Production ad delivery and payouts are not enabled yet. Chrome Web Store availability has not been verified. Check the official Firefox listing for current install options.'],
   ['Can I advertise with Ads+?', 'You can open Advertiser Studio and sign in with Google. An Ads+ administrator must first provision your verified email as an advertiser. Campaign requests remain drafts and sponsored links remain paused until admin review and budget confirmation.']
 ];
 function Reveal({children, className=''}) { const [show,setShow]=useState(false); useEffect(()=>{const el=ref.current; if(!el)return; const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setShow(true);io.disconnect()}},{threshold:.12});io.observe(el);return()=>io.disconnect()},[]); const ref=React.useRef(null); return <div ref={ref} className={`reveal ${show?'visible':''} ${className}`}>{children}</div> }
@@ -112,7 +112,7 @@ function App(){
      <h3>A 65% share of verified eligible ad revenue</h3>
      <p>When the user rewards programme is enabled, the intended allocation is 65% of verified eligible ad revenue to the user and 35% to the platform. Rewards are subject to verification, account eligibility and a 30-day hold. Earnings are not guaranteed. Public ad delivery and payouts are not open yet.</p>
      <h3>Built for ChatGPT, Claude and Gemini</h3>
-     <p>These are Ads+ target platforms. Compatibility and availability depend on the released extension version, supported browser and platform changes. Public store distribution and production ad delivery are not enabled yet.</p>
+     <p>These are Ads+ target platforms. Compatibility depends on the released extension version, supported browser and platform changes. The Firefox add-on has a public Mozilla Add-ons listing; production ad delivery and payouts are not enabled yet. Chrome Web Store availability has not been verified.</p>
      <p className="guide-link">Read the <a href="/earn-while-ai-thinks/">complete guide to earning rewards while AI thinks</a>.</p>
      <h3>For advertisers</h3>
      <p>Businesses can use <a href="https://advertiser.adsplusprof.me">Ads+ Advertiser Studio</a> to access advertiser tools when eligible access is available. Campaigns and sponsored links require review and approval before delivery.</p>
