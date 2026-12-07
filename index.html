@@ -177,7 +177,7 @@ footer a{text-decoration:none;font-size:14px}footer a:hover{color:var(--pop)}
     <span class="pill">Others share 50%. Ads+ shares 65%.</span>
     <h1>Chat with AI. Keep 65% of what the ads earn.</h1>
     <p class="lead">Install the Ads+ extension. A small sponsored card shows around your ChatGPT, Claude and Gemini chats, and most of the revenue goes to you.</p>
-    <div class="cta"><a class="btn" data-l="installUrl" href="#">Install extension</a><a class="btn ghost" href="#how">See how it works</a></div>
+    <div class="cta"><a class="btn" data-l="installUrl" href="#">Install extension</a><a class="btn ghost" data-l="dashboardUrl" href="https://user.adsplusprof.me/">Open User App</a></div>
   </div>
   <div class="stage" aria-hidden="true">
     <div class="tilt t1">Ad counts after<b>5 seconds</b></div>
@@ -264,10 +264,13 @@ footer a{text-decoration:none;font-size:14px}footer a:hover{color:var(--pop)}
 
 <script>
 /* Ads+ landing page configuration. */
-const CFG={installUrl:'https://addons.mozilla.org/en-US/firefox/addon/ads-extension-v5/',dashboardUrl:'https://user.adsplusprof.me/',advertiseUrl:'https://advertiser.adsplusprof.me/',privacyUrl:'https://policy.adsplusprof.me/privacy.html',termsUrl:'https://policy.adsplusprof.me/terms.html',feedbackApi:'https://api.adsplusprof.me/v1/feedback'};
+const CFG={apiBase:'https://api.adsplusprof.me',installUrl:'https://addons.mozilla.org/en-US/firefox/addon/ads-extension-v5/',dashboardUrl:'https://user.adsplusprof.me/',advertiseUrl:'https://advertiser.adsplusprof.me/',privacyUrl:'https://policy.adsplusprof.me/privacy.html',termsUrl:'https://policy.adsplusprof.me/terms.html',feedbackApi:'https://api.adsplusprof.me/v1/feedback'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $$('[data-l]').forEach(a=>a.href=CFG[a.dataset.l]||'#');
 $('#yr').textContent=new Date().getFullYear();
+
+/* Read live feature configuration from the Ads+ API. */
+(async()=>{try{const r=await fetch(CFG.apiBase+'/v1/config',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('config_unavailable');const c=await r.json();if(c&&typeof c==='object'){document.documentElement.dataset.adsplusApi='connected';document.documentElement.dataset.adsplusEnabled=String(c.enabled===true);document.documentElement.dataset.chatgptEnabled=String(c.platforms?.chatgpt===true);document.documentElement.dataset.claudeEnabled=String(c.platforms?.claude===true);document.documentElement.dataset.geminiEnabled=String(c.platforms?.gemini===true);const seconds=Number(c.min_dwell_ms)/1000;if(Number.isFinite(seconds)&&seconds>0){const dwell=$('.tilt.t1 b');if(dwell)dwell.textContent=seconds+' seconds';}}}catch(_){document.documentElement.dataset.adsplusApi='unavailable';}})();
 
 /* Public figures are intentionally held at zero until verified live statistics are available. */
 const cur={users:0,ads:0,paid:0};
