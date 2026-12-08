@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const has = (value, message = value) => assert.ok(html.includes(value), `Missing: ${message}`);
-const lacks = (value, message = value) => assert.ok(!html.includes(value), `Should not include: ${message}`);
+const has = (value, message = value) => assert.ok(html.toLowerCase().includes(value.toLowerCase()), `Missing: ${message}`);
+const lacks = (value, message = value) => assert.ok(!html.toLowerCase().includes(value.toLowerCase()), `Should not include: ${message}`);
 
 // Launch status: never show invented or empty social-proof figures.
 for (const value of ['data-k=', 'Active users', 'Ads shown today', 'Paid to users', 'Live now']) {
