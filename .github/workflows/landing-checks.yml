@@ -1,0 +1,43 @@
+name: Ads+ landing page checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "package.json"
+      - "scripts/**"
+      - ".github/workflows/landing-checks.yml"
+  push:
+    branches:
+      - feature/landing-conversion-trust-20261208
+    paths:
+      - "index.html"
+      - "package.json"
+      - "scripts/**"
+      - ".github/workflows/landing-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  landing-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Check landing-page trust and conversion requirements
+        run: npm test
+      - name: Build static landing page
+        run: npm run build
+      - name: Upload a non-production preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: adsplus-landing-preview
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
