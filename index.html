@@ -113,7 +113,7 @@ h1{font-size:clamp(38px,8vw,62px);font-weight:800}
 .app h3{font-size:24px}.app p{font-size:14px;color:var(--moss)}
 .cmp{background:var(--card);border-radius:var(--r);padding:26px;max-width:720px}
 .cmp label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
-.cmp input[type=range]{width:100%;accent-color:var(--forest);margin-bottom:22px}
+.cmp input[type=range]{width:100%;height:34px;touch-action:pan-y;accent-color:var(--forest);margin-bottom:18px}
 .row{display:grid;grid-template-columns:110px 1fr 70px;gap:12px;align-items:center;margin-bottom:14px;font-size:14px}
 .row b{text-align:right}
 .track{height:18px;border-radius:9px;background:var(--bg);overflow:hidden}
@@ -127,8 +127,8 @@ summary{cursor:pointer;font-weight:700}details p{color:var(--moss);margin-top:8p
 .fb{display:grid;gap:28px}
 form{background:var(--card);border-radius:var(--r);padding:24px}
 .stars{display:flex;gap:2px;margin-bottom:10px}
-.stars button{font-size:30px;background:none;border:0;color:var(--mist);cursor:pointer;transition:transform .15s,color .15s}
-.stars button:hover{transform:scale(1.2)}.stars .on{color:var(--sage)}
+.stars button{font-size:30px;background:none;border:0;color:var(--moss);opacity:.35;cursor:pointer;transition:transform .15s,opacity .15s}
+.stars button:hover{transform:scale(1.2)}.stars .on{opacity:1;color:var(--forest)}
 input,textarea{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--mist);background:#fff;margin-bottom:10px}
 #msg{margin-top:12px;font-weight:700;min-height:24px}
 footer{background:var(--ink);color:var(--mist);padding:56px 0 28px;margin-top:40px}
@@ -139,6 +139,13 @@ footer h4{color:#fff;margin-bottom:10px;font-size:15px}
 footer ul{list-style:none;padding:0}footer li{margin-bottom:8px}
 footer a{text-decoration:none;font-size:14px}footer a:hover{color:var(--pop)}
 .legal{border-top:1px solid var(--moss);margin-top:32px;padding-top:20px;font-size:12px;display:grid;gap:6px}
+.beta{background:var(--forest);color:#fff;border-radius:var(--r);padding:20px;text-align:center;font-weight:700}
+.s2{font-size:clamp(22px,4vw,28px)}
+#feedback{padding:32px 0}
+.adv{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--mist);border-radius:var(--r);padding:24px}
+.adv h3{font-size:22px}.adv p{color:var(--moss)}
+.final{background:var(--forest);color:#fff;border-radius:28px;padding:44px 24px;text-align:center}
+.final .btn{background:var(--pop);color:var(--ink);margin-top:18px}.final .btn:hover{background:#fff}
 @media(min-width:860px){
 .links{display:block}
 .hero{grid-template-columns:1.05fr .95fr;padding-top:72px}
@@ -192,14 +199,7 @@ footer a{text-decoration:none;font-size:14px}footer a:hover{color:var(--pop)}
   </div>
 </section>
 
-<section class="wrap" id="stats">
-  <p class="live"><i></i>Live now</p>
-  <div class="stats">
-    <div><span class="num" data-k="users">0</span><small>Active users</small></div>
-    <div><span class="num" data-k="ads">0</span><small>Ads shown today</small></div>
-    <div><span class="num" data-k="paid">0</span><small>Paid to users</small></div>
-  </div>
-</section>
+<section class="wrap" id="stats"><p class="beta">Ads+ is in beta. Public ad delivery and user payouts are not open yet.</p></section>
 
 <section class="wrap sec" id="how">
   <h2>How it works</h2><p class="sub">Three steps. No extra work while you chat.</p>
@@ -231,25 +231,43 @@ footer a{text-decoration:none;font-size:14px}footer a:hover{color:var(--pop)}
   </div>
 </section>
 
+<section class="wrap">
+  <div class="adv">
+    <div><h3>Want to reach people inside AI chats?</h3><p>Run a sponsored text-and-link card on ChatGPT, Claude and Gemini. Pay on verified views.</p></div>
+    <a class="btn" data-l="advertiseUrl" href="#">Advertise with Ads+</a>
+  </div>
+</section>
+
 <section class="wrap sec" id="faq">
   <h2>Questions</h2><p class="sub"></p>
   <details><summary>Where will I see ads?</summary><p>On ChatGPT, Claude and Gemini, as a small sponsored card around your chat. Ads are text with a link.</p></details>
   <details><summary>When does an ad count?</summary><p>When it has stayed visible for 5 seconds. Your dashboard shows your verified views.</p></details>
   <details><summary>What does 65% mean?</summary><p>Advertisers pay for verified ad views. You get 65% of that revenue. Ads+ keeps 35% to run the platform.</p></details>
+
+  <details><summary>Is Ads+ free?</summary><p>Yes, installing Ads+ is free.</p></details>
+  <details><summary>Can I remove Ads+ anytime?</summary><p>Yes. You can remove the extension from your browser settings whenever you like.</p></details>
 </section>
 
 <section class="wrap sec" id="feedback"><div class="fb">
-  <div><h2>Tell us what to improve</h2><p class="sub">Rate your experience and send a note. We read every message.</p></div>
+  <div><h2 class="s2">Tell us what to improve</h2><p class="sub">Rate your experience and send a note. We read every message.</p></div>
   <form id="fb" novalidate>
+    <p class="note" style="margin:0 0 4px">Tap a star to rate Ads+</p>
     <div class="stars" role="group" aria-label="Rating">
-      <button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button>
+      <button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars" aria-pressed="false">★</button><button type="button" data-v="3" aria-label="3 stars" aria-pressed="false">★</button><button type="button" data-v="4" aria-label="4 stars" aria-pressed="false">★</button><button type="button" data-v="5" aria-label="5 stars" aria-pressed="false">★</button>
     </div>
     <textarea name="message" rows="4" placeholder="Your feedback" aria-label="Your feedback" required></textarea>
-    <input name="email" type="email" placeholder="Email (optional)" aria-label="Email (optional)">
+    <input name="email" type="email" placeholder="Email (only if you want a reply)" aria-label="Email, only if you want a reply">
     <button class="btn" type="submit">Send feedback</button>
     <p id="msg" role="status" aria-live="polite"></p>
   </form>
 </div></section>
+<section class="wrap sec">
+  <div class="final">
+    <h2>Get started with Ads+</h2>
+    <p>Free to install. Public ad delivery and payouts are not open yet.</p>
+    <a class="btn" data-l="installUrl" href="#">Install Ads+</a>
+  </div>
+</section>
 </main>
 
 <footer><div class="wrap">
@@ -271,13 +289,6 @@ $('#yr').textContent=new Date().getFullYear();
 
 /* Read live feature configuration from the Ads+ API. */
 (async()=>{try{const r=await fetch(CFG.apiBase+'/v1/config',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('config_unavailable');const c=await r.json();if(c&&typeof c==='object'){document.documentElement.dataset.adsplusApi='connected';document.documentElement.dataset.adsplusEnabled=String(c.enabled===true);document.documentElement.dataset.chatgptEnabled=String(c.platforms?.chatgpt===true);document.documentElement.dataset.claudeEnabled=String(c.platforms?.claude===true);document.documentElement.dataset.geminiEnabled=String(c.platforms?.gemini===true);const seconds=Number(c.min_dwell_ms)/1000;if(Number.isFinite(seconds)&&seconds>0){const dwell=$('.tilt.t1 b');if(dwell)dwell.textContent=seconds+' seconds';}}}catch(_){document.documentElement.dataset.adsplusApi='unavailable';}})();
-
-/* Public figures are intentionally held at zero until verified live statistics are available. */
-const cur={users:0,ads:0,paid:0};
-const fmt=(k,v)=>(k==='paid'?'₹':'')+Math.round(v).toLocaleString('en-IN');
-function show(k,to){const el=$('[data-k='+k+']'),from=cur[k],t0=performance.now();cur[k]=to;
-  (function f(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=fmt(k,from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
-['users','ads','paid'].forEach(k=>show(k,0));
 
 /* Earnings comparison */
 const rng=$('#rng'),inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
