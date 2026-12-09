@@ -103,7 +103,7 @@ h1{font-size:clamp(38px,8vw,62px);font-weight:800}
 .stats .num{display:block;font-size:clamp(20px,5vw,34px);font-weight:800;color:var(--pop)}
 .stats small{color:var(--mist);font-size:13px}
 .live{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--moss);margin-bottom:8px}
-.live i{width:9px;height:9px;border-radius:50%;background:#e5484d}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--mist)}
 .steps,.apps{display:grid;gap:14px}
 .step{background:var(--card);border-radius:var(--r);padding:24px}
 .step .n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pop);font-weight:800;margin-bottom:14px}
@@ -159,7 +159,6 @@ footer a{text-decoration:none;font-size:14px}footer a:hover{color:var(--pop)}
 .ad{animation:ad 10s infinite}.ad em{animation:fill 10s linear infinite}
 .earn{animation:pop 10s infinite}
 .t1{animation:fl 6s ease-in-out infinite}.t2{animation:fl 7s ease-in-out infinite reverse}
-.live i{animation:pulse 1.4s infinite}
 @keyframes u{0%{opacity:0;transform:translateY(10px)}6%,94%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes ln{0%,6%{opacity:0}16%,94%{opacity:1}100%{opacity:0}}
 @keyframes ad{0%,28%{opacity:0;transform:translateY(24px)}38%,94%{opacity:1;transform:none}100%{opacity:0}}
@@ -200,7 +199,7 @@ footer a{text-decoration:none;font-size:14px}footer a:hover{color:var(--pop)}
 </section>
 
 <section class="wrap" id="stats">
-  <p class="beta">Ads+ is in beta. Public ad delivery and user payouts are not open yet.</p>
+  <div class="live"><i aria-hidden="true"></i>Not live</div>
   <div class="stats" aria-label="Ads+ platform statistics">
     <div><span class="num">—</span><small>Active users</small></div>
     <div><span class="num">—</span><small>Ads served</small></div>
