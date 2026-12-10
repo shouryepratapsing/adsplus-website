@@ -107,8 +107,9 @@ has('ChatGPT, Claude and Gemini are trademarks of their respective owners. Ads+ 
 
 // SEO and public page hygiene.
 has('<meta name="description"');
-has('<meta property="og:image" content="https://adsplusprof.me/logo.png">');
-has('<meta name="twitter:image" content="https://adsplusprof.me/logo.png">');
+has('<link rel="icon" type="image/png" href="https://adsplusprof.me/public/logo.png">');
+has('<meta property="og:image" content="https://adsplusprof.me/public/logo.png">');
+has('<meta name="twitter:image" content="https://adsplusprof.me/public/logo.png">');
 has('<meta name="twitter:card" content="summary_large_image">');
 lacks('adsbygoogle.js', 'unused AdSense loader');
 for (const tracker of ['googletagmanager.com', 'google-analytics.com', 'clarity.ms', 'hotjar.com', 'mixpanel.com', 'posthog.com']) {
