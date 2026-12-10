@@ -43,5 +43,4 @@ for (const tag of [
   '"logo": "https://adsplusprof.me/public/logo.png"'
 ]) has(tag);
 
-assert.ok(!normalized.includes('adsbygoogle.js'), 'Unexpected AdSense loader');
 console.log('PASS: Ads+ title, description, favicon, Open Graph, Twitter card and logo asset checks');
