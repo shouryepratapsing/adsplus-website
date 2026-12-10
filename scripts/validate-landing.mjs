@@ -5,10 +5,13 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const has = (value, message = value) => assert.ok(html.toLowerCase().includes(value.toLowerCase()), `Missing: ${message}`);
 const lacks = (value, message = value) => assert.ok(!html.toLowerCase().includes(value.toLowerCase()), `Should not include: ${message}`);
 
-// Launch status: never show invented or empty social-proof figures.
-for (const value of ['data-k=', 'Active users', 'Ads shown today', 'Paid to users', 'Live now']) {
+// Launch status: labels are allowed, but never claim live activity or invented figures.
+for (const value of ['data-k=', 'Live now']) {
   lacks(value, 'zero/live counters');
 }
+const statValues = [...html.matchAll(/<span class="num">([^<]*)<\/span>/g)].map((match) => match[1].trim());
+assert.equal(statValues.length, 3, 'Expected the three pre-launch statistics placeholders');
+assert.ok(statValues.every((value) => value === '—'), 'Pre-launch statistics must remain placeholders, not invented figures');
 has('Pre-launch', 'explicit pre-launch state');
 has('Public ad delivery', 'current ad-delivery availability');
 has('publisher payouts are not open yet', 'current payout availability');
